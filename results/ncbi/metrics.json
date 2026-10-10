@@ -1,0 +1,90 @@
+{
+  "dictionary": {
+    "strict": {
+      "ALL": {
+        "tp": 554,
+        "fp": 106,
+        "fn": 406,
+        "precision": 0.8394,
+        "recall": 0.5771,
+        "f1": 0.684
+      },
+      "Disease": {
+        "tp": 554,
+        "fp": 106,
+        "fn": 406,
+        "precision": 0.8394,
+        "recall": 0.5771,
+        "f1": 0.684
+      }
+    },
+    "lenient": {
+      "ALL": {
+        "tp": 620,
+        "fp": 40,
+        "fn": 340,
+        "precision": 0.9394,
+        "recall": 0.6458,
+        "f1": 0.7654
+      },
+      "Disease": {
+        "tp": 620,
+        "fp": 40,
+        "fn": 340,
+        "precision": 0.9394,
+        "recall": 0.6458,
+        "f1": 0.7654
+      }
+    },
+    "fit_seconds": 0.3,
+    "errors_by_category": {
+      "boundary": 68,
+      "missed": 340,
+      "spurious": 38
+    }
+  },
+  "crf": {
+    "strict": {
+      "ALL": {
+        "tp": 703,
+        "fp": 145,
+        "fn": 257,
+        "precision": 0.829,
+        "recall": 0.7323,
+        "f1": 0.7777
+      },
+      "Disease": {
+        "tp": 703,
+        "fp": 145,
+        "fn": 257,
+        "precision": 0.829,
+        "recall": 0.7323,
+        "f1": 0.7777
+      }
+    },
+    "lenient": {
+      "ALL": {
+        "tp": 787,
+        "fp": 61,
+        "fn": 173,
+        "precision": 0.9281,
+        "recall": 0.8198,
+        "f1": 0.8706
+      },
+      "Disease": {
+        "tp": 787,
+        "fp": 61,
+        "fn": 173,
+        "precision": 0.9281,
+        "recall": 0.8198,
+        "f1": 0.8706
+      }
+    },
+    "fit_seconds": 32.3,
+    "errors_by_category": {
+      "boundary": 88,
+      "missed": 173,
+      "spurious": 57
+    }
+  }
+}

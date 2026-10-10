@@ -1,0 +1,124 @@
+{
+  "dictionary": {
+    "strict": {
+      "ALL": {
+        "tp": 6639,
+        "fp": 678,
+        "fn": 3170,
+        "precision": 0.9073,
+        "recall": 0.6768,
+        "f1": 0.7753
+      },
+      "Chemical": {
+        "tp": 3805,
+        "fp": 218,
+        "fn": 1580,
+        "precision": 0.9458,
+        "recall": 0.7066,
+        "f1": 0.8089
+      },
+      "Disease": {
+        "tp": 2834,
+        "fp": 460,
+        "fn": 1590,
+        "precision": 0.8604,
+        "recall": 0.6406,
+        "f1": 0.7344
+      }
+    },
+    "lenient": {
+      "ALL": {
+        "tp": 7065,
+        "fp": 252,
+        "fn": 2744,
+        "precision": 0.9656,
+        "recall": 0.7203,
+        "f1": 0.8251
+      },
+      "Chemical": {
+        "tp": 3928,
+        "fp": 95,
+        "fn": 1457,
+        "precision": 0.9764,
+        "recall": 0.7294,
+        "f1": 0.835
+      },
+      "Disease": {
+        "tp": 3137,
+        "fp": 157,
+        "fn": 1287,
+        "precision": 0.9523,
+        "recall": 0.7091,
+        "f1": 0.8129
+      }
+    },
+    "fit_seconds": 0.5,
+    "errors_by_category": {
+      "spurious": 204,
+      "missed": 2738,
+      "boundary": 468,
+      "type": 6
+    }
+  },
+  "crf": {
+    "strict": {
+      "ALL": {
+        "tp": 7748,
+        "fp": 1140,
+        "fn": 2061,
+        "precision": 0.8717,
+        "recall": 0.7899,
+        "f1": 0.8288
+      },
+      "Chemical": {
+        "tp": 4405,
+        "fp": 365,
+        "fn": 980,
+        "precision": 0.9235,
+        "recall": 0.818,
+        "f1": 0.8676
+      },
+      "Disease": {
+        "tp": 3343,
+        "fp": 775,
+        "fn": 1081,
+        "precision": 0.8118,
+        "recall": 0.7557,
+        "f1": 0.7827
+      }
+    },
+    "lenient": {
+      "ALL": {
+        "tp": 8371,
+        "fp": 517,
+        "fn": 1438,
+        "precision": 0.9418,
+        "recall": 0.8534,
+        "f1": 0.8954
+      },
+      "Chemical": {
+        "tp": 4560,
+        "fp": 210,
+        "fn": 825,
+        "precision": 0.956,
+        "recall": 0.8468,
+        "f1": 0.8981
+      },
+      "Disease": {
+        "tp": 3811,
+        "fp": 307,
+        "fn": 613,
+        "precision": 0.9254,
+        "recall": 0.8614,
+        "f1": 0.8923
+      }
+    },
+    "fit_seconds": 58.8,
+    "errors_by_category": {
+      "spurious": 458,
+      "boundary": 650,
+      "missed": 1406,
+      "type": 32
+    }
+  }
+}
