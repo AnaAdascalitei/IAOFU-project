@@ -200,9 +200,4 @@ models/                modelul antrenat (generat local, nu se urcă pe git)
 results/               metrici, erori, predicții, cazuri de test, studiu
 ```
 
-## Pașii următori
 
-1. **Pilot** cu 1–2 colegi, ca să verificați instrucțiunile și durata (țintă: 15–20 de minute).
-2. **Relații** substanță → boală propuse de AI (BC5CDR are relațiile adnotate), confirmate de om.
-3. **Fișa din baza de date**: corpusul are deja ID-urile MeSH; în interfață se poate afișa definiția.
-4. Opțional: comparație cu scispaCy și cu un LLM few-shot.
