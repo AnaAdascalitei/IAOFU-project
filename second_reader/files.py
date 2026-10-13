@@ -159,6 +159,7 @@ def render_page(content: bytes, page_info: dict, marks: list[dict], zoom: float 
                     page.draw_rect(halo, color=_rgb("#EF9F27"), fill=_rgb("#FAC775"),
                                    width=2.5, fill_opacity=0.35)
         return page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom)).tobytes("png")
+    
 def export_annotated_pdf(content: bytes, pages: list[dict], results: list[dict], colors: dict) -> bytes:
     """PDF-ul original cu adnotările confirmate ca evidențieri (highlight) reale.
 
