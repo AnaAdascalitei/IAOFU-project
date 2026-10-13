@@ -3,6 +3,8 @@
 Corpusuri suportate:
 - ncbi    : NCBI Disease Corpus (Doğan et al., 2014) - doar boli
 - bc5cdr  : BioCreative V CDR (Li et al., 2016) - boli, substanțe chimice și relații
+- biored  : BioRED (Luo et al., 2022) - gene/proteine, boli, substanțe, organisme,
+            mutații, linii celulare (600 de abstracte)
 
 Formatul PubTator:
     PMID|t|titlu
@@ -25,6 +27,7 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 _NCBI_BASE = "https://raw.githubusercontent.com/spyysalo/ncbi-disease/master/original-data"
 _BC5CDR_ZIP = "https://raw.githubusercontent.com/JHnlp/BioCreative-V-CDR-Corpus/master/CDR_Data.zip"
 _BC5CDR_DIR = "CDR_Data/CDR.Corpus.v010516"
+_BIORED_ZIP = "https://ftp.ncbi.nlm.nih.gov/pub/lu/BioRED/BIORED.zip"
 
 SOURCES = {
     "ncbi": {
@@ -37,6 +40,8 @@ SOURCES = {
         "devel": f"{_BC5CDR_DIR}/CDR_DevelopmentSet.PubTator.txt",
         "test": f"{_BC5CDR_DIR}/CDR_TestSet.PubTator.txt",
     },
+    # În arhiva BioRED fișierele se numesc Train / Dev / Test .PubTator
+    "biored": {"train": "train.pubtator", "devel": "dev.pubtator", "test": "test.pubtator"},
 }
 SPLITS = ("train", "devel", "test")
 
@@ -48,6 +53,13 @@ _TYPE_MAP = {
     "CompositeMention": "Disease",
     "Disease": "Disease",
     "Chemical": "Chemical",
+    # BioRED
+    "GeneOrGeneProduct": "Gene",
+    "DiseaseOrPhenotypicFeature": "Disease",
+    "ChemicalEntity": "Chemical",
+    "OrganismTaxon": "Species",
+    "SequenceVariant": "Variant",
+    "CellLine": "CellLine",
 }
 
 
@@ -108,6 +120,22 @@ def download(dataset: str, data_dir: Path = DATA_DIR) -> Path:
     if dataset == "ncbi":
         for split, url in SOURCES["ncbi"].items():
             (out / f"{split}.txt").write_bytes(_fetch(url))
+    elif dataset == "biored":
+        local_zip = out / "BIORED.zip"
+        if not local_zip.exists():
+            try:
+                local_zip.write_bytes(_fetch(_BIORED_ZIP))
+            except Exception as exc:
+                raise RuntimeError(
+                    f"Nu am putut descărca BioRED ({exc}). Descarcă manual {_BIORED_ZIP} "
+                    f"și pune fișierul BIORED.zip în {out}"
+                ) from exc
+        archive = zipfile.ZipFile(local_zip)
+        names = {n.rsplit("/", 1)[-1].lower(): n for n in archive.namelist() if not n.startswith("__MACOSX")}
+        for split, wanted in SOURCES["biored"].items():
+            if wanted not in names:
+                raise RuntimeError(f"Nu găsesc {wanted} în BIORED.zip. Conține: {sorted(names)[:10]}")
+            (out / f"{split}.txt").write_bytes(archive.read(names[wanted]))
     else:
         archive = zipfile.ZipFile(io.BytesIO(_fetch(_BC5CDR_ZIP)))
         for split, member in SOURCES["bc5cdr"].items():

@@ -48,6 +48,18 @@ Se deschide în browser. Fiecare participant introduce un ID fără nume (de ex.
 - **Chestionar**: NASA-TLX (încărcare cognitivă), încredere și utilitate, pe scală 1–7.
 - **Despre**: ce face instrumentul, ce înregistrează și ce limite are.
 - **Mod „Text liber”**: lipești orice fragment științific în engleză (pentru demonstrație).
+- **Mod „Fișier”**: încarci un articol (.pdf cu text selectabil, .docx, .txt). Textul e
+  împărțit în fragmente de ~1.500 de caractere (bibliografia e ignorată), pe care le
+  adnotezi pe rând. La final descarci adnotările ca JSON sau CSV.
+  - **PDF**: fiecare pagină e un fragment; vezi pagina originală cu propunerile desenate
+    peste ea, lângă text. La final poți descărca **PDF-ul adnotat** (evidențieri reale,
+    vizibile în orice cititor de PDF).
+  - Fișierele se încarcă din bara laterală: **Adaugă fișier** (din calculator) sau
+    **Alege din folder** (folderul `articole/` de lângă `app.py`, ignorat de git).
+- **Tipuri noi de entități**: în „Tipuri de entități” poți crea tipuri proprii (genă,
+  organism, proces…). Modelul recunoaște singur doar bolile și substanțele; tipurile noi le
+  învață din exemplele tale: când marchezi un termen, sistemul propune imediat celelalte
+  apariții din text și din fragmentele următoare.
 
 Tot ce face participantul se salvează în `results/study/`:
 `annotations_<ID>.jsonl` (propuneri, decizii, timpi, jurnalul acțiunilor),
@@ -199,5 +211,3 @@ data/                  corpusurile (descărcate automat, nu se urcă pe git)
 models/                modelul antrenat (generat local, nu se urcă pe git)
 results/               metrici, erori, predicții, cazuri de test, studiu
 ```
-
-

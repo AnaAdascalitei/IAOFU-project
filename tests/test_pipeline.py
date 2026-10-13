@@ -74,3 +74,33 @@ def test_feedback_learns_and_blocks():
     model_preds = [Entity(35, 40, "smoke", "Disease", score=0.46)]
     out = mem.apply(doc2, model_preds)
     assert [(e.text, src) for e, src in out] == [("leg cramps", "învățat")]
+
+
+def test_file_chunking_drops_references_and_respects_size():
+    from second_reader.files import load_file
+
+    para = "Cisplatin causes nephrotoxicity in rats. " * 20
+    raw = f"Title\n\n{para}\n\n{para}\n\nReferences\n1. Smith J. Cancer. Nature 2001.\n".encode()
+    chunks = load_file("a.txt", raw, max_chars=900)
+    assert chunks and all(len(c) <= 900 for c in chunks)
+    assert not any("Smith" in c for c in chunks)
+
+
+def test_pdf_pages_keep_word_positions_and_export_highlights():
+    import pytest
+    pymupdf = pytest.importorskip("pymupdf")
+    from second_reader.files import export_annotated_pdf, load_pdf_pages
+
+    pdf = pymupdf.open()
+    page = pdf.new_page()
+    page.insert_text((72, 72), "The human genome contains many genes linked to cancer.")
+    content = pdf.tobytes()
+
+    pages = load_pdf_pages(content)
+    text = pages[0]["text"]
+    s = text.index("genome")
+    out = export_annotated_pdf(content, pages, [{"page": 0, "entities": [
+        {"start": s, "end": s + 6, "text": "genome", "type": "genă"}]}], {"genă": "#1D9E75"})
+    result = pymupdf.open(stream=out, filetype="pdf")
+    annots = list(result[0].annots())
+    assert len(annots) == 1 and "genome" in annots[0].info["content"]

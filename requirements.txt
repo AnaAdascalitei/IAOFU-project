@@ -1,6 +1,9 @@
 # Necesare
 sklearn-crfsuite>=0.5
 streamlit>=1.40
+pypdf>=4          # citire PDF (rezervă, dacă lipsește pymupdf)
+pymupdf>=1.24     # PDF pe pagini: adnotări desenate pe pagină + export PDF adnotat
+python-docx>=1.1  # citire Word în modul „Fișier”
 pytest>=8
 
 # Opționale: modelul scispaCy (rulează local, are nevoie de acces la S3 AWS pentru model)

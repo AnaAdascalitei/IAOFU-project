@@ -8,8 +8,7 @@ Două mecanisme simple și transparente, care funcționează imediat, fără rea
 - textele respinse de om de cel puțin `block_after` ori intră pe o listă de
   blocare: sistemul nu le mai propune ca entitate de acel tip.
 
-Corecturile sunt salvate și pot fi folosite ulterior pentru reantrenarea CRF-ului
-(vezi `corrected_documents`).
+Corecturile sunt salvate și pot fi folosite ulterior pentru reantrenarea CRF-ului.
 """
 from __future__ import annotations
 
@@ -28,6 +27,7 @@ class FeedbackMemory:
     lexicon: dict[tuple[str, ...], str] = field(default_factory=dict)
     rejected: Counter = field(default_factory=Counter)
     corrected_docs: list[dict] = field(default_factory=list)
+    types: list[str] = field(default_factory=list)  # tipuri noi create de utilizator
 
     # ------------------------------------------------------------ înregistrare
     def learn(self, doc: Document, final: list[Entity], rejected: list[Entity]) -> None:
@@ -42,6 +42,17 @@ class FeedbackMemory:
             "pmid": doc.pmid, "title": doc.title, "abstract": doc.abstract,
             "entities": [{"start": e.start, "end": e.end, "text": e.text, "type": e.type} for e in final],
         })
+
+    def learn_term(self, text: str, ent_type: str) -> None:
+        """Învață imediat un termen (când omul adaugă sau corectează o entitate)."""
+        key = tuple(t.text.lower() for t in tokenize(text))
+        if key:
+            self.lexicon[key] = ent_type
+            self.rejected.pop((text.lower(), ent_type), None)
+
+    def add_type(self, name: str) -> None:
+        if name and name not in self.types:
+            self.types.append(name)
 
     def is_blocked(self, e: Entity) -> bool:
         return self.rejected[(e.text.lower(), e.type)] >= self.block_after
@@ -81,6 +92,7 @@ class FeedbackMemory:
             "lexicon": [[list(k), v] for k, v in self.lexicon.items()],
             "rejected": [[k[0], k[1], n] for k, n in self.rejected.items()],
             "corrected_docs": self.corrected_docs,
+            "types": self.types,
         }
 
     def save(self, path: Path) -> None:
@@ -95,4 +107,5 @@ class FeedbackMemory:
             mem.lexicon = {tuple(k): v for k, v in raw["lexicon"]}
             mem.rejected = Counter({(t, ty): n for t, ty, n in raw["rejected"]})
             mem.corrected_docs = raw["corrected_docs"]
+            mem.types = raw.get("types", [])
         return mem
