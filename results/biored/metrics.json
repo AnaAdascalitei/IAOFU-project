@@ -1,252 +1,127 @@
 {
-  "crf": {
+  "silver": {
     "strict": {
       "ALL": {
-        "tp": 2548,
-        "fp": 622,
-        "fn": 987,
-        "precision": 0.8038,
-        "recall": 0.7208,
-        "f1": 0.76
+        "tp": 2579,
+        "fp": 597,
+        "fn": 956,
+        "precision": 0.812,
+        "recall": 0.7296,
+        "f1": 0.7686
       },
       "CellLine": {
-        "tp": 18,
-        "fp": 2,
-        "fn": 32,
-        "precision": 0.9,
-        "recall": 0.36,
-        "f1": 0.5143
+        "tp": 15,
+        "fp": 3,
+        "fn": 35,
+        "precision": 0.8333,
+        "recall": 0.3,
+        "f1": 0.4412
       },
       "Chemical": {
-        "tp": 506,
-        "fp": 87,
-        "fn": 248,
-        "precision": 0.8533,
-        "recall": 0.6711,
-        "f1": 0.7513
-      },
-      "Disease": {
-        "tp": 612,
-        "fp": 203,
-        "fn": 305,
-        "precision": 0.7509,
-        "recall": 0.6674,
-        "f1": 0.7067
-      },
-      "Gene": {
-        "tp": 884,
-        "fp": 251,
-        "fn": 296,
-        "precision": 0.7789,
-        "recall": 0.7492,
-        "f1": 0.7637
-      },
-      "Species": {
-        "tp": 367,
-        "fp": 6,
-        "fn": 26,
-        "precision": 0.9839,
-        "recall": 0.9338,
-        "f1": 0.9582
-      },
-      "Variant": {
-        "tp": 161,
-        "fp": 73,
-        "fn": 80,
-        "precision": 0.688,
-        "recall": 0.668,
-        "f1": 0.6779
-      }
-    },
-    "lenient": {
-      "ALL": {
-        "tp": 2803,
-        "fp": 367,
-        "fn": 732,
-        "precision": 0.8842,
-        "recall": 0.7929,
-        "f1": 0.8361
-      },
-      "CellLine": {
-        "tp": 18,
-        "fp": 2,
-        "fn": 32,
-        "precision": 0.9,
-        "recall": 0.36,
-        "f1": 0.5143
-      },
-      "Chemical": {
-        "tp": 532,
-        "fp": 61,
-        "fn": 222,
-        "precision": 0.8971,
-        "recall": 0.7056,
-        "f1": 0.7899
-      },
-      "Disease": {
-        "tp": 719,
-        "fp": 96,
-        "fn": 198,
-        "precision": 0.8822,
-        "recall": 0.7841,
-        "f1": 0.8303
-      },
-      "Gene": {
-        "tp": 976,
-        "fp": 159,
+        "tp": 550,
+        "fp": 130,
         "fn": 204,
-        "precision": 0.8599,
-        "recall": 0.8271,
-        "f1": 0.8432
-      },
-      "Species": {
-        "tp": 367,
-        "fp": 6,
-        "fn": 26,
-        "precision": 0.9839,
-        "recall": 0.9338,
-        "f1": 0.9582
-      },
-      "Variant": {
-        "tp": 191,
-        "fp": 43,
-        "fn": 50,
-        "precision": 0.8162,
-        "recall": 0.7925,
-        "f1": 0.8042
-      }
-    },
-    "fit_seconds": 47.6,
-    "errors_by_category": {
-      "type": 144,
-      "boundary": 282,
-      "spurious": 196,
-      "missed": 589
-    }
-  },
-  "combined": {
-    "strict": {
-      "ALL": {
-        "tp": 2602,
-        "fp": 790,
-        "fn": 933,
-        "precision": 0.7671,
-        "recall": 0.7361,
-        "f1": 0.7513
-      },
-      "CellLine": {
-        "tp": 18,
-        "fp": 2,
-        "fn": 32,
-        "precision": 0.9,
-        "recall": 0.36,
-        "f1": 0.5143
-      },
-      "Chemical": {
-        "tp": 573,
-        "fp": 225,
-        "fn": 181,
-        "precision": 0.718,
-        "recall": 0.7599,
-        "f1": 0.7384
+        "precision": 0.8088,
+        "recall": 0.7294,
+        "f1": 0.7671
       },
       "Disease": {
-        "tp": 636,
-        "fp": 271,
-        "fn": 281,
-        "precision": 0.7012,
-        "recall": 0.6936,
-        "f1": 0.6974
+        "tp": 646,
+        "fp": 178,
+        "fn": 271,
+        "precision": 0.784,
+        "recall": 0.7045,
+        "f1": 0.7421
       },
       "Gene": {
         "tp": 849,
-        "fp": 221,
+        "fp": 213,
         "fn": 331,
-        "precision": 0.7935,
+        "precision": 0.7994,
         "recall": 0.7195,
-        "f1": 0.7547
+        "f1": 0.7574
       },
       "Species": {
-        "tp": 367,
+        "tp": 365,
         "fp": 3,
-        "fn": 26,
-        "precision": 0.9919,
-        "recall": 0.9338,
-        "f1": 0.962
+        "fn": 28,
+        "precision": 0.9918,
+        "recall": 0.9288,
+        "f1": 0.9593
       },
       "Variant": {
-        "tp": 159,
-        "fp": 68,
-        "fn": 82,
-        "precision": 0.7004,
-        "recall": 0.6598,
-        "f1": 0.6795
+        "tp": 154,
+        "fp": 70,
+        "fn": 87,
+        "precision": 0.6875,
+        "recall": 0.639,
+        "f1": 0.6624
       }
     },
     "lenient": {
       "ALL": {
-        "tp": 2892,
-        "fp": 500,
-        "fn": 643,
-        "precision": 0.8526,
-        "recall": 0.8181,
-        "f1": 0.835
+        "tp": 2818,
+        "fp": 358,
+        "fn": 717,
+        "precision": 0.8873,
+        "recall": 0.7972,
+        "f1": 0.8398
       },
       "CellLine": {
-        "tp": 18,
-        "fp": 2,
-        "fn": 32,
-        "precision": 0.9,
-        "recall": 0.36,
-        "f1": 0.5143
+        "tp": 15,
+        "fp": 3,
+        "fn": 35,
+        "precision": 0.8333,
+        "recall": 0.3,
+        "f1": 0.4412
       },
       "Chemical": {
-        "tp": 613,
-        "fp": 185,
-        "fn": 141,
-        "precision": 0.7682,
-        "recall": 0.813,
-        "f1": 0.7899
+        "tp": 580,
+        "fp": 100,
+        "fn": 174,
+        "precision": 0.8529,
+        "recall": 0.7692,
+        "f1": 0.8089
       },
       "Disease": {
-        "tp": 777,
-        "fp": 130,
-        "fn": 140,
-        "precision": 0.8567,
-        "recall": 0.8473,
-        "f1": 0.852
+        "tp": 748,
+        "fp": 76,
+        "fn": 169,
+        "precision": 0.9078,
+        "recall": 0.8157,
+        "f1": 0.8593
       },
       "Gene": {
-        "tp": 931,
-        "fp": 139,
-        "fn": 249,
-        "precision": 0.8701,
-        "recall": 0.789,
-        "f1": 0.8276
+        "tp": 928,
+        "fp": 134,
+        "fn": 252,
+        "precision": 0.8738,
+        "recall": 0.7864,
+        "f1": 0.8278
       },
       "Species": {
-        "tp": 367,
+        "tp": 365,
         "fp": 3,
-        "fn": 26,
-        "precision": 0.9919,
-        "recall": 0.9338,
-        "f1": 0.962
+        "fn": 28,
+        "precision": 0.9918,
+        "recall": 0.9288,
+        "f1": 0.9593
       },
       "Variant": {
-        "tp": 186,
-        "fp": 41,
-        "fn": 55,
-        "precision": 0.8194,
-        "recall": 0.7718,
-        "f1": 0.7949
+        "tp": 182,
+        "fp": 42,
+        "fn": 59,
+        "precision": 0.8125,
+        "recall": 0.7552,
+        "f1": 0.7828
       }
     },
-    "fit_seconds": 87.3,
+    "fit_seconds": 176.0,
     "errors_by_category": {
-      "type": 154,
-      "boundary": 319,
-      "spurious": 317,
-      "missed": 490
+      "type": 127,
+      "boundary": 266,
+      "spurious": 204,
+      "missed": 591
     }
   }
 }

@@ -102,5 +102,8 @@ def test_pdf_pages_keep_word_positions_and_export_highlights():
     out = export_annotated_pdf(content, pages, [{"page": 0, "entities": [
         {"start": s, "end": s + 6, "text": "genome", "type": "genă"}]}], {"genă": "#1D9E75"})
     result = pymupdf.open(stream=out, filetype="pdf")
-    annots = list(result[0].annots())
+    # prima pagină e legenda adăugată la export; pagina originală devine a doua
+    assert result.page_count == 2 and "Adnotări" in result[0].get_text()
+    annots = list(result[1].annots())
     assert len(annots) == 1 and "genome" in annots[0].info["content"]
+    assert "acceptată" in annots[0].info["content"]
