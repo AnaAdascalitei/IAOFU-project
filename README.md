@@ -15,7 +15,7 @@ respinge, corectează sau adaugă fiecare marcaj. Sistemul învață din corectu
 |---|---|
 | IA sugerează teme, metafore, emoții | IA sugerează entități biomedicale, cu nivel de încredere |
 | Utilizatorii acceptă / resping / editează sugestiile | ✓ Accept, ✗ Resping, ✏️ Corectez, Adaugă, ↶ Anulează |
-| Sistemul învață din corecțiile utilizatorului | Termenii confirmați sunt propuși automat mai departe, cei respinși nu mai sunt propuși; tipuri noi de entități definite de utilizator |
+| Sistemul învață din corecțiile utilizatorului | Termenii confirmați sunt propuși automat mai departe, cei respinși nu mai sunt propuși; se învață și corecturile de text (erori de OCR); tipuri noi de entități definite de utilizator |
 | Hărți semantice vizualizează conținutul textului | Tab-ul „Hartă semantică”: entitățile legate prin apariția în aceeași propoziție |
 | Măsoară încărcătura cognitivă, încrederea și utilitatea | Tab-ul „Chestionar” (NASA-TLX, încredere, utilitate) + timpul și acțiunile înregistrate |
 | Eseu: Schimbă AI modul în care citim? | Eseul final |
@@ -26,8 +26,12 @@ respinge, corectează sau adaugă fiecare marcaj. Sistemul învață din corectu
 pip install -r requirements.txt
 ```
 
-Python 3.10+. Corpusurile BC5CDR și NCBI Disease se descarcă automat la prima rulare în `data/`.
-Pentru BioRED, vezi secțiunea [Date](#date).
+Python 3.10+ și Streamlit 1.50 sau mai nou. Corpusurile BC5CDR și NCBI Disease se descarcă
+automat la prima rulare în `data/`; pentru BioRED, vezi secțiunea [Date](#date).
+
+Dacă în locul paginii PDF apare mesajul că lipsește `streamlit-image-coordinates`, instalați
+pachetul cu același Python cu care porniți aplicația; fără el, pagina rămâne o imagine pe care
+nu se poate da clic.
 
 ## Pornire
 
@@ -53,18 +57,54 @@ La prima pornire modelul se antrenează (≈ 1 minut). Aplicația se oprește cu
   - **Studiu**: 8 abstracte din setul de test BC5CDR, pentru studiul cu utilizatori.
   - **Text liber**: lipești un fragment științific.
 - **Model AI**: BC5CDR, BioRED, Combinat sau Silver (vezi [Modele](#modele)).
+- **Acceptă automat repetările**: după ce confirmi un termen, celelalte apariții ale lui se
+  acceptă singure, iar pe paginile următoare vin deja acceptate. Oprit întotdeauna în modul
+  Studiu, ca fiecare decizie să fie a participantului.
+- **Corectează automat textul**: corecturile de text învățate se aplică singure pe paginile noi.
+- **Ce a învățat de la tine**: termenii confirmați, cei blocați și lista corecturilor de text,
+  fiecare cu butonul ei de ștergere.
 
 **Ecranul de adnotare**
 
 - **Stânga:** documentul. La PDF apare pagina originală, cu propunerile desenate pe ea:
-  contur = nedecis, fundal = confirmat, chenar galben = propunerea curentă.
-- **Dreapta:** lista propunerilor, fiecare cu fragmentul din text în care apare.
-  După ✓ sau ✗ se trece automat la următoarea, iar 📍 arată unde e o propunere în document.
+  contur = nedecis, fundal = confirmat, chenar galben = propunerea curentă. Un **clic pe o
+  casetă** deschide propunerea în panoul din dreapta, în fila ei.
+- **Dreapta:** propunerile, grupate în trei file: **De decis**, **Acceptate**, **Respinse**.
+  Fiecare card are textul, tipul, încrederea și fragmentul în care apare. După Accept sau
+  Resping se trece automat la următoarea, iar butonul „Arată” o caută în document.
+  **Corectez** schimbă textul sau tipul; propunerea rămâne în „De decis” până la un verdict.
 - **Adaugă ce a ratat AI-ul / tipuri noi:** adaugi entități lipsă sau creezi tipuri proprii
   (de ex. „proces biologic”). Sistemul caută imediat celelalte apariții ale termenului.
+  Dacă textul adăugat conține un marcaj existent („adenovirus” în „adenovirus type 2”),
+  marcajul acela e extins.
+- **Navigare:** „← Pagina anterioară”, „Sari peste” și „Termină acum”. O pagină la care te
+  întorci își păstrează deciziile, iar un articol redeschis mai târziu revine exact cum l-ai
+  lăsat (butonul „Începe de la zero” cere din nou propunerile AI-ului).
 
-**La final, în modul Fișier:** export ca **JSON**, **CSV** sau **PDF adnotat** (evidențieri
-reale, vizibile în orice cititor de PDF).
+**Textul extras din pagină: verifică și corectează** (sub pagina PDF)
+
+- fila **Text colorat** arată cum a citit aplicația pagina;
+- fila **Corectează** permite editarea liberă a textului, înlocuiri peste tot
+  („ElA” → „E1A”, opțional și pe paginile următoare) și lipirea cuvintelor despărțite la capăt
+  de rând („dif- fer” → „differ”);
+- marcajele de pe pagina PDF se mută odată cu textul, iar „Propune din nou pe textul corectat”
+  cere o nouă analiză, păstrând deciziile deja luate;
+- corecturile se învață: o înlocuire devine regulă și se aplică singură pe paginile noi,
+  înainte ca AI-ul să citească textul. Se învață doar corecturile care conțin cifre sau
+  majuscule, adică erorile de OCR, nu cuvintele obișnuite.
+
+Variantele de OCR ale aceluiași termen (`E1A`, `ElA`, `EIA`) sunt tratate ca un singur termen
+la acceptare, la respingere și la căutare.
+
+**Mod focus** (butonul de lângă legendă): rămân doar articolul și propunerile, pe tot ecranul.
+Bara laterală, antetul și tab-urile dispar, iar browserul trece pe ecran complet. Focusul
+rămâne activ de la o pagină la alta. Ieși cu **Esc** sau cu „Ieși din focus”.
+
+**La final, în modul Fișier:** export ca **JSON**, **CSV** (cu pagina, originea și încrederea
+AI-ului) sau **PDF adnotat**. În PDF culoarea arată tipul entității, iar forma marcajului arată
+originea: evidențiere = propusă de AI și acceptată, + subliniere = corectată de om, + chenar =
+adăugată de om. Un clic pe marcaj deschide o notă cu tipul, originea și încrederea, iar prima
+pagină e o legendă cu totalurile și lista adnotărilor. Propunerile respinse nu apar.
 
 **Celelalte tab-uri:** Hartă semantică, Chestionar, Despre.
 
@@ -73,7 +113,7 @@ Tot ce face utilizatorul se salvează în `results/study/`:
 | Fișier | Conține |
 |---|---|
 | `annotations_<ID>.jsonl` | Propunerile, deciziile, timpii și jurnalul acțiunilor |
-| `feedback_<ID>.json` | Ce a învățat sistemul (termeni, tipuri noi) |
+| `feedback_<ID>.json` | Ce a învățat sistemul (termeni confirmați și blocați, corecturi de text, tipuri noi) |
 | `questionnaire_<ID>.json` | Răspunsurile la chestionar |
 
 ## Date
@@ -116,6 +156,7 @@ python scripts/run_baselines.py --dataset bc5cdr
 python scripts/run_baselines.py --dataset biored --models dictionary crf combined silver
 python scripts/confidence_analysis.py --dataset bc5cdr
 python scripts/make_test_cases.py --dataset bc5cdr
+python scripts/simulate_learning.py --dataset bc5cdr   # efectul buclei de învățare (~30 s)
 pytest
 ```
 
@@ -139,13 +180,18 @@ eroare cu categoria ei: limite greșite, marcaj fals, entitate ratată, tip gre�
 | Dicționar | 0,543 | 0,588 |
 | CRF | **0,760** | **0,836** |
 | Combinat | 0,751 | 0,835 |
-| Silver | *de completat* | *de completat* |
+| **Silver** | **0,769** | **0,840** |
 
-**CRF BioRED, pe tipuri (F1 strict)**
+Silver e modelul ales pentru lucrul pe articole reale și e și cel mai bun pe test. Setul lui de
+antrenare: 500 de abstracte BioRED plus 878 de abstracte BC5CDR completate automat (4.140 de
+entități adăugate de modelul BioRED, 114 substanțe reclasificate ca gene, 25 de aminoacizi scoși).
 
-| Organism | Genă | Substanță | Boală | Mutație | Linie celulară |
-|---|---|---|---|---|---|
-| 0,958 | 0,764 | 0,751 | 0,707 | 0,678 | 0,514 |
+**Pe tipuri (F1 strict, setul de test BioRED)**
+
+| Model | Organism | Genă | Substanță | Boală | Mutație | Linie celulară |
+|---|---|---|---|---|---|---|
+| CRF BioRED | 0,958 | **0,764** | 0,751 | 0,707 | **0,678** | **0,514** |
+| Silver | **0,959** | 0,757 | **0,767** | **0,742** | 0,662 | 0,441 |
 
 **Observații**
 
@@ -154,6 +200,10 @@ eroare cu categoria ei: limite greșite, marcaj fals, entitate ratată, tip gre�
 - **Modelul combinat** găsește mai multe entități (490 ratate față de 589), dar are mai multe
   marcaje false. Cauza e incompatibilitatea ghidurilor de adnotare: BC5CDR marchează
   aminoacizii și proteinele-medicament ca substanțe, BioRED nu.
+- **Silver** câștigă exact la tipurile pe care le aduce BC5CDR: boli (0,707 → 0,742) și
+  substanțe (0,751 → 0,767). Pierde puțin la gene, mutații și linii celulare, pentru că
+  acestea sunt diluate de abstractele completate automat. Liniile celulare au doar 125 de
+  entități la antrenare și 50 la test, deci cifra lor e instabilă.
 - Multe erori (limite, genă vs. boală, virus vs. infecție) corespund cazurilor-limită din
   ghidul BioRED, adică exact situațiilor în care și omul are nevoie de judecată.
 
@@ -164,6 +214,21 @@ eroare cu categoria ei: limite greșite, marcaj fals, entitate ratată, tip gre�
 | Precizie | 0,39 | 0,56 | 0,62 | 0,71 | 0,81 | 0,96 |
 
 Asta justifică experimentul principal: îi ajută pe oameni să vadă încrederea AI-ului?
+
+### Efectul buclei de învățare (simulare, BC5CDR)
+
+`simulate_learning.py` parcurge cele 500 de abstracte de test cu un adnotator simulat care ia
+mereu decizia corectă (adnotarea experților), deci măsoară cel mai bun caz.
+
+| Variantă | F1 | Corecturi / abstract |
+|---|---|---|
+| Fără memorie | 0,829 | 5,07 |
+| Cu memorie (blocare după 1 respingere) | 0,834 | 4,90 |
+
+Memoria scade corecturile cu 3,4% și entitățile de adăugat manual cu 6,5%. Propunerile venite
+din memorie sunt corecte doar în 62% din cazuri, sub model (87%): pe abstracte variate modelul
+știe deja termenii frecvenți, iar memoria ajută mai ales la termeni noi și la tipurile definite
+de utilizator.
 
 ## Studiul cu utilizatori
 
@@ -183,12 +248,17 @@ Scriptul compară condițiile: timp, F1-ul adnotării finale, **propuneri greși
 ## Cost, corectare și limite
 
 - **Cost:** zero. Modelele rulează local, fără API extern; textul nu părăsește calculatorul.
-- **Corectare și anulare:** orice propunere poate fi acceptată, respinsă sau editată; orice
-  acțiune se anulează cu ↶; nimic nu se salvează înainte de „Gata”.
+- **Corectare și anulare:** orice propunere poate fi acceptată, respinsă sau editată, iar
+  deciziile se pot schimba oricând din filele „Acceptate” și „Respinse”. „Anulează” dă înapoi
+  atât decizia, cât și ce a învățat sistemul din ea. Adnotarea paginii intră în export la
+  „Gata” sau „Termină acum”, dar memoria se salvează după fiecare decizie.
 - **Limite:**
   - modelele au învățat din abstracte biomedicale în engleză;
-  - PDF-urile scanate nu au text extractibil, iar textul cu erori de OCR (de ex. „ElA” în loc
-    de „E1A”) încurcă modelele;
+  - PDF-urile scanate nu au text extractibil; textul cu erori de OCR (de ex. „ElA” în loc de
+    „E1A”) încurcă modelele, dar poate fi corectat din interfață, iar corecturile se învață;
+  - o corectură de text învățată se aplică peste tot, deci lista ei trebuie verificată;
+  - încrederea e calibrată pe abstracte biomedicale; pe articole din alt domeniu, scorurile mari
+    nu mai înseamnă propuneri corecte;
   - harta semantică arată apariții în aceeași propoziție, nu relații confirmate;
   - tipurile noi definite de utilizator sunt învățate ca dicționar (termeni exacți, fără sinonime).
 
@@ -196,11 +266,15 @@ Scriptul compară condițiile: timp, F1-ul adnotării finale, **propuneri greși
 
 ```
 app.py                     interfața (Streamlit)
+.streamlit/config.toml     tema aplicației
 second_reader/
+  ui.py                    antetul, navigarea, bucățile de HTML refolosite
+  style.css                stilul interfeței
+  textfix.py               corectarea textului extras și mutarea marcajelor
   data.py                  descărcare + citire format PubTator (NCBI, BC5CDR, BioRED)
   text.py                  tokenizare, propoziții, conversie entități <-> BIO
   evaluate.py              scoruri strict / lenient + categorii de erori
-  feedback.py              învățarea din corecturi, tipuri definite de utilizator
+  feedback.py              învățarea din corecturi (termeni, text, tipuri noi)
   files.py                 citire PDF / Word / TXT, desen pe pagină, export PDF adnotat
   silver.py                completarea BC5CDR cu etichete „de argint”
   models/
@@ -212,6 +286,7 @@ scripts/
   run_baselines.py         antrenare + evaluare (dictionary, crf, combined, silver, scispacy)
   train_model.py           antrenează modelul pentru interfață
   confidence_analysis.py   calibrarea încrederii
+  simulate_learning.py     simularea buclei „omul corectează, sistemul învață”
   make_test_cases.py       cazurile de test
   analyze_study.py         analiza studiului cu utilizatori
 tests/                     teste (pytest)

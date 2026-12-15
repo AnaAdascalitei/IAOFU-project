@@ -1,0 +1,150 @@
+/* Stilul aplicației Second Reader.
+   Culorile vin din sloganul proiectului: creionul (grafit) propune, pixul (cerneală albastră) confirmă.
+   Spațierea folosește o singură scară: 4, 8, 16, 24, 32, 48 px (variabilele --s1 ... --s6).
+   Atenție: fișierul e pus în pagină prin Markdown, care transformă caracterul „mai mare”;
+   de aceea aici nu se folosește combinatorul de copil direct, doar selectori de descendent. */
+:root{
+  --ink:#1F3A5F; --ink-dark:#132842; --ink-wash:#E9EEF5;
+  --graphite:#4A5564; --text:#1B2430; --muted:#4F5968; --line:#D5DBE3; --line-strong:#B9C2CE;
+  --bg:#F7F8FA; --paper:#FFFFFF; --ok:#1E6B45; --bad:#A3261E; --bad-wash:#FBEDEB; --marker:#FFF3B8;
+  --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:32px; --s6:48px;
+  --serif:"Source Serif 4","Source Serif Pro",Charter,"Iowan Old Style",Cambria,Georgia,serif;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+}
+
+/* ---------- cadru ---------- */
+html, body, [data-testid="stAppViewContainer"], [data-testid="stSidebar"]{font-family:var(--sans);}
+[data-testid="stAppViewContainer"]{background:var(--bg);}
+header[data-testid="stHeader"]{background:transparent;height:var(--s5);}
+[data-testid="stMainBlockContainer"], .block-container{padding:var(--s4) var(--s5) var(--s6);max-width:1680px;}
+[data-testid="stSidebar"]{background:#F0F2F5;border-right:1px solid var(--line);}
+[data-testid="stSidebarHeader"]{height:var(--s5);padding:var(--s2) var(--s3) 0;}
+[data-testid="stSidebar"] [data-testid="stSidebarUserContent"]{padding-top:0;}
+code{font-family:var(--mono);font-size:.85em;}
+[class*="st-key-sr_hidden"]{display:none!important;}
+
+/* ---------- antet: nume și stare, ca text simplu ---------- */
+.sr-top{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;
+  padding-bottom:var(--s3);border-bottom:1px solid var(--line);margin-bottom:var(--s2);}
+.sr-name{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.1;color:var(--ink);}
+.sr-slogan{font-size:14px;color:var(--muted);margin-top:var(--s1);}
+.sr-state{font-size:13px;color:var(--muted);text-align:right;}
+.sr-state b{color:var(--text);font-weight:600;}
+
+/* ---------- navigare ---------- */
+.sr-crumbs{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s2);}
+.sr-crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:var(--s2);margin:0;padding:0;font-size:14px;color:var(--muted);}
+.sr-crumbs li{margin:0;}
+.sr-crumbs li+li::before{content:"/";margin-right:var(--s2);color:var(--line-strong);}
+.sr-crumbs li:last-child{color:var(--text);font-weight:600;}
+.sr-crumbs .num{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap;}
+.sr-bar{height:4px;background:var(--line);overflow:hidden;margin-bottom:var(--s3);}
+.sr-bar span{display:block;height:100%;background:var(--ink);}
+
+/* ---------- titluri și etichete ---------- */
+.sr-label{font-size:13px;font-weight:600;color:var(--graphite);margin:var(--s4) 0 var(--s2);}
+.sr-h{font-family:var(--serif);font-size:22px;line-height:1.25;font-weight:700;color:var(--text);margin:0 0 var(--s2);}
+.sr-sub{font-size:14px;color:var(--muted);margin:0 0 var(--s3);max-width:44rem;}
+
+/* ---------- legenda ---------- */
+.sr-legend{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;font-size:13px;color:var(--muted);margin-bottom:var(--s2);}
+.sr-chip{display:inline-flex;align-items:center;gap:var(--s1);font-size:13px;font-weight:600;color:var(--text);
+  border:1px solid color-mix(in srgb,var(--c) 50%,white);background:color-mix(in srgb,var(--c) 10%,white);
+  border-radius:4px;padding:0 var(--s2);line-height:24px;white-space:nowrap;}
+.sr-chip::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c);}
+.sr-key{display:inline-flex;gap:var(--s1);align-items:center;}
+.sr-key i{font-style:normal;display:inline-block;width:24px;height:12px;border-radius:2px;}
+.sr-sep{width:1px;height:16px;background:var(--line);}
+
+/* ---------- documentul: o pagină de articol ---------- */
+.st-key-docpane{background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:4px!important;}
+.sr-doc{font-family:var(--serif);font-size:18px;line-height:1.9;color:#161B22;max-width:46rem;margin:0 auto;
+  padding:var(--s4) var(--s4) var(--s5);hyphens:auto;}
+.sr-doc p{margin:0 0 var(--s3);}
+.ent{border-radius:2px;padding:0 2px;margin:0 1px;--c:#888;}
+.ent-pending{box-shadow:inset 0 0 0 1.5px var(--c);}
+.ent-low{outline:1.5px dashed var(--c);outline-offset:-1px;}
+.ent-done{background:color-mix(in srgb,var(--c) 17%,white);box-shadow:inset 0 -2px 0 var(--c);}
+.ent-rej{color:#6B7584;text-decoration:line-through;text-decoration-color:var(--bad);}
+.ent-focus{background:var(--marker)!important;box-shadow:0 0 0 2px var(--ink-dark)!important;outline:none;}
+.ent-score{font-family:var(--mono);font-size:11px;color:var(--c);vertical-align:super;margin-left:1px;}
+
+/* ---------- panoul de propuneri ---------- */
+.sr-tally{font-size:14px;color:var(--muted);margin:0 0 var(--s3);}
+.sr-tally b{font-family:var(--mono);font-size:15px;color:var(--text);}
+.sr-tally .pending b{color:var(--ink);} .sr-tally .ok b{color:var(--ok);} .sr-tally .bad b{color:var(--bad);}
+
+[class*="st-key-card_"]{background:var(--paper);border:1px solid var(--line)!important;border-radius:4px!important;
+  padding:var(--s3)!important;gap:var(--s2)!important;}
+[class*="st-key-card_focus"]{border:2px solid var(--ink)!important;background:#FFFDF2;padding:15px!important;}
+[class*="st-key-card_done"]{background:#FAFBFC;}
+[class*="st-key-card_done"] .sr-mention{color:var(--muted);}
+.sr-card-head{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;}
+.sr-mention{font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.3;color:var(--text);}
+.sr-status{font-size:13px;font-weight:600;}
+.sr-status.accepted, .sr-status.added{color:var(--ok);} .sr-status.edited{color:#7A4B00;} .sr-status.rejected{color:var(--bad);}
+.sr-conf{margin-left:auto;display:inline-flex;align-items:center;gap:var(--s2);font-family:var(--mono);font-size:13px;color:var(--muted);}
+.sr-conf .track{width:48px;height:4px;background:var(--line);overflow:hidden;}
+.sr-conf .fill{display:block;height:100%;background:var(--ink);}
+.sr-conf.low{color:#8A5200;} .sr-conf.low .fill{background:#C77C00;}
+.sr-ctx{font-family:var(--serif);font-size:15px;line-height:1.5;color:var(--muted);margin-top:var(--s2);}
+.sr-ctx mark{background:color-mix(in srgb,var(--c) 18%,white);color:var(--text);padding:0 2px;}
+.sr-src{font-size:13px;color:var(--muted);margin-top:var(--s1);}
+/* Streamlit pune margine negativă sub blocurile HTML; altfel textul cardului intră peste butoane */
+[data-testid="stMarkdownContainer"]:has(.sr-card){margin-bottom:0!important;}
+
+/* ---------- butoane desenate explicit (nu cele implicite ale framework-ului) ---------- */
+[data-testid^="stBaseButton"], [data-testid="stPopoverButton"]{border-radius:4px!important;min-height:36px;
+  font-weight:600;transition:background-color .12s ease,border-color .12s ease,color .12s ease;}
+[data-testid="stBaseButton-secondary"], [data-testid="stBaseButton-secondaryFormSubmit"], [data-testid="stPopoverButton"]{
+  background:var(--paper)!important;border:1px solid var(--line-strong)!important;color:var(--ink)!important;}
+[data-testid="stBaseButton-secondary"]:hover:enabled, [data-testid="stBaseButton-secondaryFormSubmit"]:hover:enabled,
+[data-testid="stPopoverButton"]:hover:enabled{background:var(--ink-wash)!important;border-color:var(--ink)!important;}
+[data-testid="stBaseButton-primary"], [data-testid="stBaseButton-primaryFormSubmit"]{
+  background:var(--ink)!important;border:1px solid var(--ink)!important;color:#fff!important;}
+[data-testid="stBaseButton-primary"]:hover:enabled, [data-testid="stBaseButton-primaryFormSubmit"]:hover:enabled{
+  background:var(--ink-dark)!important;border-color:var(--ink-dark)!important;}
+[data-testid^="stBaseButton"]:active:enabled, [data-testid="stPopoverButton"]:active:enabled{
+  transform:translateY(1px);box-shadow:inset 0 2px 0 rgba(0,0,0,.14);}
+[data-testid^="stBaseButton"]:focus-visible, [data-testid="stPopoverButton"]:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+[data-testid^="stBaseButton"]:disabled{background:#F1F3F6!important;border-color:var(--line)!important;color:#7D8794!important;}
+
+/* pe carduri: Accept e gestul principal (pixul), Resping e secundar, Corectez și Arată sunt discrete */
+[class*="st-key-card_"] [data-testid^="stBaseButton"], [class*="st-key-card_"] [data-testid="stPopoverButton"]{
+  min-height:32px;font-size:14px;padding:0 var(--s2);white-space:nowrap;}
+[class*="st-key-acc"] [data-testid^="stBaseButton"]:enabled{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important;}
+[class*="st-key-acc"] [data-testid^="stBaseButton"]:hover:enabled{background:var(--ink-dark)!important;}
+[class*="st-key-rej"] [data-testid^="stBaseButton"]:hover:enabled{background:var(--bad-wash)!important;
+  border-color:var(--bad)!important;color:var(--bad)!important;}
+[class*="st-key-card_"] [data-testid="stPopoverButton"], [class*="st-key-jump"] [data-testid^="stBaseButton"]{
+  border-color:transparent!important;background:transparent!important;}
+[class*="st-key-card_"] [data-testid="stPopoverButton"]:hover, [class*="st-key-jump"] [data-testid^="stBaseButton"]:hover:enabled{
+  background:var(--ink-wash)!important;}
+[class*="st-key-jump"] [data-testid^="stBaseButton"]:disabled{background:transparent!important;border-color:transparent!important;}
+
+/* ---------- tab-uri ---------- */
+[data-testid="stTabs"] [role="tablist"]{gap:var(--s4);border-bottom:1px solid var(--line);}
+[data-testid="stTabs"] button[role="tab"] p{font-size:15px;font-weight:600;}
+
+/* ---------- pagini de text (Despre, încărcare) ---------- */
+.sr-prose{max-width:40rem;}
+.sr-prose .lead{font-family:var(--serif);font-size:19px;line-height:1.6;color:var(--text);margin:0 0 var(--s4);}
+.sr-prose h4, .sr-facts h4{font-family:var(--serif);font-size:17px;color:var(--ink);margin:var(--s4) 0 var(--s2);padding:0;}
+.sr-prose p, .sr-prose li, .sr-facts p, .sr-facts li{font-size:15px;line-height:1.6;color:var(--muted);margin:0 0 var(--s2);}
+.sr-prose ol, .sr-prose ul, .sr-facts ul{padding-left:var(--s4);margin:0;}
+.sr-facts{border-left:1px solid var(--line);padding-left:var(--s4);}
+.sr-facts h4:first-child{margin-top:0;}
+.sr-mono{font-family:var(--mono);}
+
+/* ---------- filele panoului de propuneri: De decis / Acceptate / Respinse ----------
+   (două variante de selectori: versiunile noi de Streamlit marchează butoanele cu role/aria-checked,
+   cele mai vechi cu data-testid) */
+.st-key-panel_view button[role="radio"], .st-key-panel_view [data-testid^="stBaseButton-segmented_control"]{
+  background:transparent!important;border:none!important;border-bottom:2px solid transparent!important;
+  border-radius:0!important;color:var(--muted)!important;font-weight:600;min-height:36px;box-shadow:none!important;}
+.st-key-panel_view button[aria-checked="true"], .st-key-panel_view [data-testid="stBaseButton-segmented_controlActive"]{
+  color:var(--ink)!important;border-bottom-color:var(--ink)!important;}
+.st-key-panel_view button[role="radio"]:hover, .st-key-panel_view [data-testid^="stBaseButton-segmented_control"]:hover{
+  color:var(--ink)!important;background:var(--ink-wash)!important;}
+.st-key-panel_view [role="radiogroup"]{border-bottom:1px solid var(--line);gap:0;}

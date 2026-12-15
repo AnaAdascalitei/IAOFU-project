@@ -1,0 +1,15 @@
+# Tema aplicației: luminoasă, sobră, ca o unealtă de laborator.
+# Se aplică automat la `streamlit run app.py` (indiferent de tema sistemului).
+[theme]
+base = "light"
+primaryColor = "#1F3A5F"
+backgroundColor = "#F7F8FA"
+secondaryBackgroundColor = "#EEF1F5"
+textColor = "#1B2430"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"   # ascunde butonul „Deploy” și meniul de dezvoltator
+
+[browser]
+gatherUsageStats = false  # nu trimite statistici de utilizare către Streamlit
